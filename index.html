@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>¿Quieres ser mi San Valentín?</title>
+
+<style>
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:#ffb6cf;
+font-family:Arial, sans-serif;
+}
+
+.card{
+background:white;
+padding:25px;
+border-radius:25px;
+text-align:center;
+width:320px;
+box-shadow:0 10px 25px rgba(0,0,0,.2);
+}
+
+img{
+width:220px;
+border-radius:15px;
+}
+
+h1{
+font-size:22px;
+}
+
+button{
+border:none;
+padding:10px 22px;
+border-radius:20px;
+cursor:pointer;
+font-size:16px;
+margin:10px;
+}
+
+#si{
+background:#ff4fa3;
+color:white;
+}
+
+#no{
+background:#ddd;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <div style="font-size:35px">🧸🧸</div>
+  <img id="foto" src="https://media.tenor.com/5BYK-WS0__gAAAAC/cat-flower.gif">
+  <h1>¿Quieres ser mi San Valentín? 💖</h1>
+
+  <div>
+    <button id="si" onclick="aceptar()">Sí 💕</button>
+    <button id="no" onclick="rechazar()">No 😅</button>
+  </div>
+</div>
+
+<script>
+let size = 16;
+let intento = 0;
+
+const fotosNo = [
+"https://media.tenor.com/5BYK-WS0__gAAAAC/cat-flower.gif",
+"https://media.tenor.com/YTw87WdiaasAAAAC/tkthao219-bubududu.gif",
+"https://media.tenor.com/zGm5acSjHCIAAAAC/bear-cry.gif",
+"https://media.tenor.com/2roX3uxz_68AAAAC/bears-hug.gif"
+];
+
+const fotoSi = "https://media.tenor.com/l7z1q1GZPq0AAAAC/bear-kiss.gif";
+
+function rechazar(){
+  intento++;
+  size += 10;
+  document.getElementById("si").style.fontSize = size + "px";
+
+  document.getElementById("foto").src = fotosNo[intento % fotosNo.length];
+}
+
+function aceptar(){
+  document.querySelector(".card").innerHTML = `
+    <img src="${fotoSi}" style="width:220px;border-radius:15px">
+    <h1>Bueno nos vemos el 14 mi amor 💖</h1>
+    <h2>te amo mucho mamita mia 🧸</h2>
+  `;
+}
+</script>
+
+</body>
+</html>
